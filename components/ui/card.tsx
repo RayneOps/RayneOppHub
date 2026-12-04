@@ -8,7 +8,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "rounded-2xl border border-ink-200/90 bg-white shadow-[0_1px_2px_rgba(20,20,18,0.035),0_1px_3px_rgba(20,20,18,0.02)] dark:border-ink-800 dark:bg-ink-900",
+        "rounded-lg border border-border-subtle bg-surface-container-lowest",
+        "shadow-[0_1px_2px_rgba(18,20,23,0.04),0_8px_24px_rgba(18,20,23,0.04)]",
         className
       )}
       {...props}
@@ -23,7 +24,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardProps>(
   ({ className, children, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("border-b border-ink-200/80 px-5 py-4 dark:border-ink-800", className)}
+      className={cn("border-b border-border-subtle px-5 py-4", className)}
       {...props}
     >
       {children}
@@ -36,10 +37,7 @@ const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingEleme
   ({ className, children, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn(
-        "text-[0.9375rem] font-semibold tracking-[-0.015em] text-ink-900 dark:text-ink-100",
-        className
-      )}
+      className={cn("font-headline text-title-small font-semibold tracking-tight text-on-surface", className)}
       {...props}
     >
       {children}
@@ -52,7 +50,7 @@ const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLPara
   ({ className, children, ...props }, ref) => (
     <p
       ref={ref}
-      className={cn("mt-1 text-sm text-ink-500 dark:text-ink-400", className)}
+      className={cn("mt-1 text-body-medium text-on-surface-variant", className)}
       {...props}
     >
       {children}
@@ -63,7 +61,7 @@ CardDescription.displayName = "CardDescription";
 
 const CardContent = forwardRef<HTMLDivElement, CardProps>(
   ({ className, children, ...props }, ref) => (
-    <div ref={ref} className={cn("px-5 py-4", className)} {...props}>
+    <div ref={ref} className={cn("p-5", className)} {...props}>
       {children}
     </div>
   )
@@ -75,7 +73,7 @@ const CardFooter = forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "flex items-center gap-2 border-t border-ink-200/80 px-5 py-4 dark:border-ink-800",
+        "flex items-center gap-2 rounded-b-lg border-t border-border-subtle bg-surface-container-low/60 px-5 py-3",
         className
       )}
       {...props}

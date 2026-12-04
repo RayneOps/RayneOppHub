@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1e5c4a",
+  themeColor: "#462173",
 };
 
 export default function RootLayout({
@@ -32,9 +32,9 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="light" />
       </head>
-      <body className="min-h-screen bg-cream-100 dark:bg-ink-950 text-ink-900 dark:text-ink-100 antialiased">
+      <body className="min-h-screen bg-surface font-body text-on-surface antialiased">
         {children}
       </body>
     </html>

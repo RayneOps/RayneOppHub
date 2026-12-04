@@ -41,13 +41,13 @@ export function QuickAdd({ products }: { products: { id: string; name: string }[
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[65] flex items-end justify-center sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-add-title"
         >
           <div className="fixed inset-0 bg-ink-950/45 backdrop-blur-[2px] animate-fade" onClick={() => setOpen(false)} aria-hidden="true" />
-          <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-ink-200/80 bg-cream-100 shadow-2xl animate-rise dark:border-ink-800 dark:bg-ink-900">
+          <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-border-subtle bg-surface-container-lowest pb-[env(safe-area-inset-bottom)] shadow-2xl animate-slide-up sm:rounded-2xl sm:animate-rise">
             <div className="flex items-start justify-between gap-3 border-b border-ink-200/80 p-5 dark:border-ink-800">
               <div className="flex items-start gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-forest-100 text-forest-700 ring-1 ring-inset ring-forest-600/10 dark:bg-forest-900/50 dark:text-forest-300">

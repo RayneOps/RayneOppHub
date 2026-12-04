@@ -17,7 +17,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="mb-1.5 block text-[13px] font-medium text-ink-800 dark:text-ink-200"
+            className="mb-1.5 block text-label-large text-on-surface"
           >
             {label}
           </label>
@@ -26,11 +26,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            "h-10 w-full rounded-lg border border-ink-300/90 bg-white px-3 text-sm text-ink-900 shadow-[0_1px_1px_rgba(20,20,18,0.02)] outline-none transition-[border-color,box-shadow] duration-150",
-            "placeholder:text-ink-400 dark:border-ink-700 dark:bg-ink-950/40 dark:text-ink-100 dark:placeholder:text-ink-500",
-            "focus:border-forest-600 focus:shadow-[0_0_0_3px_rgba(30,92,74,0.09)] dark:focus:border-forest-400 dark:focus:shadow-[0_0_0_3px_rgba(63,155,124,0.12)]",
-            "disabled:cursor-not-allowed disabled:bg-ink-100 disabled:text-ink-500 dark:disabled:bg-ink-800",
-            error && "border-rose-500 focus:border-rose-500 focus:shadow-[0_0_0_3px_rgba(225,29,72,0.1)]",
+            "h-11 w-full lg:h-10 rounded-md border bg-surface-container-lowest px-3 text-body-medium text-on-surface outline-none transition-[border-color,box-shadow] duration-150",
+            "placeholder:text-on-surface-variant",
+            "focus:border-primary focus:ring-2 focus:ring-primary/20",
+            "disabled:cursor-not-allowed disabled:bg-outline-variant disabled:text-on-surface-variant",
+            error && "border-error focus:border-error focus:ring-error/20",
             className
           )}
           aria-invalid={error ? "true" : "false"}
@@ -38,12 +38,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error && (
-          <p id={`${inputId}-error`} className="mt-1.5 text-[13px] text-rose-600 dark:text-rose-400" role="alert">
+          <p id={`${inputId}-error`} className="mt-1.5 text-body-small text-error" role="alert">
             {error}
           </p>
         )}
         {hint && !error && (
-          <p id={`${inputId}-hint`} className="mt-1.5 text-xs leading-5 text-ink-500 dark:text-ink-400">
+          <p id={`${inputId}-hint`} className="mt-1.5 text-body-small text-on-surface-variant">
             {hint}
           </p>
         )}

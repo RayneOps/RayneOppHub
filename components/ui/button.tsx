@@ -4,33 +4,33 @@ import { ButtonHTMLAttributes, Children, cloneElement, forwardRef, isValidElemen
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "default" | "outline" | "ghost" | "destructive" | "link";
-  size?: "sm" | "md" | "lg";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "destructive" | "link";
+  size?: "sm" | "md" | "lg" | "icon";
   loading?: boolean;
   asChild?: boolean;
   children?: ReactNode;
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "default", size = "md", loading, disabled, asChild, children, ...props }, ref) => {
-    const base =
-      "inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100 disabled:pointer-events-none disabled:opacity-50 dark:focus-visible:ring-forest-400 dark:focus-visible:ring-offset-ink-950";
+  ({ className, variant = "primary", size = "md", loading, disabled, asChild, children, ...props }, ref) => {
+    const base = "inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-50";
+
     const variants = {
-      default:
-        "bg-forest-700 text-white shadow-[0_1px_2px_rgba(12,42,34,0.3)] hover:bg-forest-800 dark:bg-forest-500 dark:hover:bg-forest-400 dark:text-forest-950",
-      outline:
-        "border border-ink-300 bg-white text-ink-800 shadow-[0_1px_1px_rgba(20,20,18,0.025)] hover:border-ink-400 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-ink-600 dark:hover:bg-ink-800",
-      ghost:
-        "text-ink-700 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-ink-100",
-      destructive:
-        "bg-rose-600 text-white shadow-[0_1px_2px_rgba(225,29,72,0.25)] hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600",
-      link: "text-forest-700 underline-offset-4 hover:underline dark:text-forest-300",
+      primary: "bg-primary text-on-primary shadow-[0_1px_2px_rgba(45,20,74,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] hover:bg-primary-container dark:hover:bg-primary",
+      secondary: "bg-primary-fixed text-on-primary-fixed shadow-elevation-1 hover:bg-primary-container/80 dark:bg-primary-container dark:text-on-primary",
+      outline: "border border-outline-variant bg-surface-container-lowest text-on-surface shadow-elevation-1 hover:border-primary/40 hover:bg-primary-tint/60 dark:border-outline dark:hover:border-primary/50",
+      ghost: "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface dark:hover:bg-outline-variant",
+      destructive: "bg-error text-on-error shadow-[0_1px_2px_rgba(186,26,26,0.25)] hover:bg-error/90 dark:hover:bg-error",
+      link: "text-primary underline-offset-4 hover:underline",
     };
+
     const sizes = {
-      sm: "h-8 rounded-lg px-3 text-[13px]",
-      md: "h-9 rounded-lg px-3.5 text-sm",
-      lg: "h-11 rounded-xl px-5 text-sm",
+      sm: "h-8 rounded-md px-3 text-label-large",
+      md: "h-10 rounded-md px-4 text-label-large",
+      lg: "h-12 rounded-lg px-6 text-title-medium",
+      icon: "h-10 w-10 rounded-md p-0",
     };
+
     const classes = cn(base, variants[variant], sizes[size], className);
 
     if (asChild) {
@@ -53,7 +53,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {loading && (
           <svg
-            className="h-3.5 w-3.5 animate-spin"
+            className="h-4 w-4 animate-spin"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

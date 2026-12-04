@@ -35,7 +35,7 @@ export function DashboardCards({
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
         <StatCard
           label="Active opportunities"
           value={activeCount}
@@ -77,6 +77,7 @@ export function DashboardCards({
           iconClass="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/50 dark:text-emerald-300"
           href="/applications?status=won"
           progress={winRate}
+          className="col-span-2 lg:col-span-1"
         />
       </div>
 
@@ -224,6 +225,7 @@ function StatCard({
   href,
   attention,
   progress,
+  className,
 }: {
   label: string;
   value: number | string;
@@ -233,13 +235,15 @@ function StatCard({
   href: string;
   attention?: boolean;
   progress?: number;
+  className?: string;
 }) {
   return (
     <Link
       href={href}
       className={cn(
         "group relative overflow-hidden rounded-2xl border border-ink-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(20,20,18,0.03)] transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-ink-300 hover:shadow-[0_10px_30px_-18px_rgba(20,20,18,0.35)] dark:border-ink-800 dark:bg-ink-900 dark:hover:border-ink-700",
-        attention && "border-amber-200/90 dark:border-amber-900/60"
+        attention && "border-amber-200/90 dark:border-amber-900/60",
+        className
       )}
     >
       <div className="flex items-start justify-between gap-3">

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Plus } from "lucide-react";
 import { requireUser, getSettingsOrDefaults } from "@/lib/auth";
 import { getDashboardData } from "@/lib/data/dashboard";
 import { getDismissedKeys } from "@/lib/data/notifications";
@@ -12,6 +11,7 @@ import { DailyBrief } from "./daily-brief";
 import { QuickAdd } from "./quick-add";
 import { BrowserNotificationBridge } from "@/components/notifications/browser-notification-bridge";
 import { Button } from "@/components/ui/button";
+import { MaterialIcon } from "@/components/ui/material-icon";
 
 export default async function DashboardPage() {
   const { supabase, user } = await requireUser();
@@ -41,27 +41,27 @@ export default async function DashboardPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="eyebrow flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-forest-500" aria-hidden="true" />
+          <p className="font-body text-body-small text-on-surface-variant flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
             Command centre · {formatDateLong(data.today)}
           </p>
-          <h1 className="page-title mt-2 text-ink-900 dark:text-ink-100">
+          <h1 className="font-headline text-headline-medium text-on-surface mt-2">
             {greeting}, {firstName}.
           </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-500 dark:text-ink-400">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-body-small text-on-surface-variant">
             <span>Here is what matters across your opportunity pipeline today.</span>
-            <span className="hidden text-ink-300 sm:inline dark:text-ink-600">·</span>
-            <Link href="/calendar" className="inline-flex items-center gap-1 text-[13px] font-medium text-forest-700 hover:underline dark:text-forest-300">
-              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden text-on-surface-variant sm:inline">·</span>
+            <Link href="/calendar" className="inline-flex items-center gap-1 font-label text-label-medium text-primary hover:underline">
+              <MaterialIcon name="calendar_today" size="sm" aria-hidden="true" />
               {settings.timezone}
             </Link>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <QuickAdd products={products.map((product) => ({ id: product.id, name: product.name }))} />
-          <Button asChild>
+          <Button asChild className="hidden sm:inline-flex">
             <Link href="/opportunities/new">
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <MaterialIcon name="add" size="sm" className="mr-1.5" aria-hidden="true" />
               Add opportunity
             </Link>
           </Button>
@@ -88,12 +88,13 @@ export default async function DashboardPage() {
       />
 
       <div className="flex items-center justify-between gap-3 pt-1">
-        <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500">Workspace pulse</p>
+        <p className="font-label text-label-small uppercase tracking-wide text-on-surface-variant">Workspace pulse</p>
         <Link
           href="/opportunities"
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-500 transition-colors hover:text-forest-700 dark:text-ink-400 dark:hover:text-forest-300"
+          className="inline-flex items-center gap-1 font-label text-label-small text-on-surface-variant transition-colors hover:text-primary"
         >
-          Explore pipeline <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          Explore pipeline
+          <MaterialIcon name="arrow_upward" size="sm" aria-hidden="true" />
         </Link>
       </div>
 

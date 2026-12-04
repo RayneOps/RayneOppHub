@@ -262,7 +262,7 @@ export function OpportunityForm({
         />
       </FormSection>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex items-center justify-end gap-2 border-t border-border-subtle bg-surface-container-lowest/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
         <Button asChild variant="outline">
           <Link href={cancelHref}>Cancel</Link>
         </Button>

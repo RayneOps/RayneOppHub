@@ -172,7 +172,7 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
             </CardContent>
           </Card>
 
-          <Card>
+          <Card id="responses" className="scroll-mt-24">
             <CardHeader className="flex flex-row items-center justify-between gap-3">
               <div>
                 <CardTitle className="flex items-center gap-2">

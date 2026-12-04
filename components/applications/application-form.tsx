@@ -129,7 +129,7 @@ export function ApplicationForm({ application }: { application: Application }) {
         />
       </fieldset>
 
-      <div className="flex justify-end border-t border-ink-100 pt-4 dark:border-ink-800">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex items-center justify-end gap-2 border-t border-border-subtle bg-surface-container-lowest/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
         <SubmitButton pendingText="Saving...">Save application</SubmitButton>
       </div>
     </form>

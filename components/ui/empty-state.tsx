@@ -1,12 +1,14 @@
-import { HTMLAttributes, forwardRef } from "react";
+"use client";
+
+import { HTMLAttributes, forwardRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 
 export interface EmptyStateProps extends HTMLAttributes<HTMLDivElement> {
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   title: string;
   description?: string;
-  action?: { label: string; href: string; variant?: "default" | "outline" | "ghost" };
+  action?: { label: string; onClick?: () => void; href?: string; variant?: "primary" | "secondary" | "outline" | "ghost" };
 }
 
 const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
@@ -18,19 +20,23 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
     >
       {icon && (
         <div
-          className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-ink-200/80 bg-ink-50 text-ink-400 shadow-[0_1px_1px_rgba(20,20,18,0.03)] dark:border-ink-700 dark:bg-ink-800/60 dark:text-ink-400"
+          className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-outline-variant/50 text-on-surface-variant"
           aria-hidden="true"
         >
           {icon}
         </div>
       )}
-      <h3 className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink-900 dark:text-ink-100">{title}</h3>
+      <h3 className="text-title-medium font-semibold text-on-surface">{title}</h3>
       {description && (
-        <p className="mt-1.5 max-w-sm text-sm leading-6 text-ink-500 dark:text-ink-400">{description}</p>
+        <p className="mt-1.5 max-w-sm text-body-medium text-on-surface-variant">{description}</p>
       )}
       {action && (
-        <Button asChild variant={action.variant || "default"} size="sm" className="mt-5">
-          <a href={action.href}>{action.label}</a>
+        <Button asChild variant={action.variant || "primary"} size="sm" className="mt-5">
+          {action.href ? (
+            <a href={action.href}>{action.label}</a>
+          ) : (
+            <button type="button" onClick={action.onClick}>{action.label}</button>
+          )}
         </Button>
       )}
       {children}

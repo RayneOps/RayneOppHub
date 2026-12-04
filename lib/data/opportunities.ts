@@ -4,7 +4,11 @@ import type { Opportunity, OpportunityInsert } from "@/lib/supabase/types";
 import { buildOrSearch } from "@/lib/search";
 import { addDays } from "@/lib/dates";
 
-export type OpportunityWithProduct = Opportunity & { products?: { name: string } | null };
+export type OpportunityWithProduct = Opportunity & {
+  products?: { name: string } | null;
+  /** The single application record for this opportunity, when one exists. */
+  application?: { id: string; status: string } | null;
+};
 
 export type OpportunityListParams = {
   userId: string;
@@ -81,7 +85,23 @@ export async function getOpportunities(supabase: SupabaseClient<Database>, param
 
   const { data, error, count } = await query;
   if (error) throw error;
-  return { items: (data ?? []) as OpportunityWithProduct[], total: count ?? 0 };
+  const items = (data ?? []) as OpportunityWithProduct[];
+
+  if (items.length > 0) {
+    const { data: applications, error: applicationsError } = await supabase
+      .from("applications")
+      .select("id, status, opportunity_id")
+      .eq("user_id", userId)
+      .in("opportunity_id", items.map((item) => item.id));
+    if (applicationsError) throw applicationsError;
+    const byOpportunity = new Map((applications ?? []).map((application) => [application.opportunity_id, application]));
+    for (const item of items) {
+      const application = byOpportunity.get(item.id);
+      item.application = application ? { id: application.id, status: application.status } : null;
+    }
+  }
+
+  return { items, total: count ?? 0 };
 }
 
 export async function getOpportunity(supabase: SupabaseClient<Database>, userId: string, id: string) {
